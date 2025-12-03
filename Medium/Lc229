@@ -1,0 +1,15 @@
+class Solution {
+    public List<Integer> majorityElement(int[] nums) {
+    HashMap<Integer,Integer> f=new HashMap<>();
+    ArrayList<Integer> r=new ArrayList<>();
+    for(int n:nums){
+    f.put(n,f.getOrDefault(n,0)+1);
+    }
+    for(int key:f.keySet()){
+    if(f.get(key)>(nums.length/3)){
+    r.add(key);
+   }
+    }
+    return r;
+    }
+}

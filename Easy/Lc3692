@@ -1,0 +1,29 @@
+class Solution {
+    public String majorityFrequencyGroup(String s) {
+    int[] freq = new int[26];
+    for (char c : s.toCharArray()) {
+    freq[c - 'a']++;
+    }
+    Map<Integer, Integer> countMap = new HashMap<>();
+    for (int f : freq) {
+    if (f > 0) {
+    countMap.put(f, countMap.getOrDefault(f, 0) + 1);
+    }
+}
+    int bestFreq = 0, maxSize = 0;
+    for (Map.Entry<Integer, Integer> e : countMap.entrySet()) {
+    int f = e.getKey(), size = e.getValue();
+    if (size > maxSize || (size == maxSize && f > bestFreq)) {
+    maxSize = size;
+    bestFreq = f;
+    }
+}
+    StringBuilder sb = new StringBuilder();
+    for (int i = 0; i < 26; i++) {
+    if (freq[i] == bestFreq) {
+    sb.append((char) ('a' + i));
+    }
+}
+    return sb.toString();
+    }
+}
